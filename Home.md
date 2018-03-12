@@ -47,6 +47,10 @@ render() {
     }]
  }
 ```
+
+now when you start you project you should get a result as follow:
+[[images/SimpleTestForm.gif]]
+
 The "$schema" tag is optional. Only need when you want have intelisense support on your json Editor. To make this work you need to download the following 3 schemas and store it in an "schemas" folder:
 
 [Form Schema](src/schemas/jfrom-schema.json)<br/>
