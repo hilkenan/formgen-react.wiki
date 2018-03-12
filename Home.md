@@ -38,11 +38,11 @@ render() {
                     "control_type": [ "Textbox" ],
                     "info": "Info Test",
                     "label_position": [ "Left"]
-				},{
-					"id": "submit",
-					"control_type": ["SubmitButton"]
-				}
-			]
+                },{
+                    "id": "submit",
+                    "control_type": ["SubmitButton"]
+                }
+            ]
         }]
     }]
  }
@@ -50,7 +50,6 @@ render() {
 The "$schema" tag is optional. Only need when you want have intelisense support on your json Editor. To make this work you need to download the following 3 schemas and store it in an "schemas" folder:
 
 [Form Schema](src/schemas/jfrom-schema.json)<br/>
-You need also the following global Schemas:<br/>
 [Translation](src/schemas/translation-schema.json)<br/>
 [Object Translation](src/schemas/objecttranslation-schema.json)<br/>
 
