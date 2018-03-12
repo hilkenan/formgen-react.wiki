@@ -49,7 +49,7 @@ render() {
 ```
 
 now when you start you project you should get a result as follow:
-![](images/SimpleTestForm.gif)
+![](https://user-images.githubusercontent.com/37234511/37279413-06ba8474-25eb-11e8-8c21-7e31e11f9882.GIF)
 
 The "$schema" tag is optional. Only need when you want have intelisense support on your json Editor. To make this work you need to download the following 3 schemas and store it in an "schemas" folder:
 
