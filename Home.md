@@ -53,8 +53,8 @@ now when you start you project you should get a result as follow:
 
 The "$schema" tag is optional. Only need when you want have intelisense support on your json Editor. To make this work you need to download the following 3 schemas and store it in an "schemas" folder:
 
-[Form Schema](../src/schemas/jfrom-schema.json)<br/>
-[Translation](../src/schemas/translation-schema.json)<br/>
-[Object Translation](../src/schemas/objecttranslation-schema.json)<br/>
+[Form Schema](../blob/master/src/schemas/jfrom-schema.json)<br/>
+[Translation](../blob/master/src/schemas/translation-schema.json)<br/>
+[Object Translation](../blob/master/src/schemas/objecttranslation-schema.json)<br/>
 
-A more complex form definition you can finde at [Test Form](../src/samples/test.json)<br/>
+A more complex form definition you can finde at [Test Form](../blob/master/src/samples/test.json)<br/>
