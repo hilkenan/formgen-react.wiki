@@ -53,34 +53,71 @@ now when you start you project you should get a result as follow:
 
 The "$schema" tag is optional. Only need when you want have intelisense support on your json Editor. To make this work you need to download the following 3 schemas and store it in an "schemas" folder:
 
-[Form Schema](../blob/master/src/schemas/jfrom-schema.json)<br/>
+[Form scheme](../blob/master/src/schemas/jfrom-schema.json)<br/>
 [Translation](../blob/master/src/schemas/translation-schema.json)<br/>
 [Object Translation](../blob/master/src/schemas/objecttranslation-schema.json)<br/>
 
 A more complex form definition you can finde at [Test Form](../blob/master/src/samples/test.json)<br/>
 
-## JSON Schema Explanations
-Here a short explanation from the nodes in the schemas. Fore more Info see other parts of this documentation:
+## JSON scheme explanations
+Here a short explanation from the nodes in the scheme. Fore more Info see other parts of this documentation:
 
-### [Form Schema](../blob/master/src/schemas/jfrom-schema.json)
-| Attribut Name | Type | Required | Description |
-| ------------- | ------------- | ------------- | ------------- |
-| id | string | yes | Root identifier for the form |
-| title | string | no | Title of the Form |
-| theme | string | no | Theme from UI Fabric. E.g. "red" |
-| title_trans | object | no | Translations for the Form title |
-| rows | row array | yes | All rows in the Form |
-| label_with | int | no | The with in a number defined by <a href="https://developer.microsoft.com/en-us/fabric#/styles/layout">UI Fabric Layouts</a> |
+### [Form scheme](../blob/master/src/schemas/jfrom-schema.json)
+| Attribut Name | Parent | Type | Required | Description |
+| ------------- | ------------- |------------- | ------------- | ------------- |
+| id | n/a | string | yes | Root identifier for the form |
+| title | n/a | string | no | Title of the Form |
+| theme | n/a |string | no | Theme from UI Fabric. E.g. "red" |
+| title_trans | n/a | object | no | Translations for the form title. See [Translation](./Translation-Localization.md) and [Translation scheme](#translation-scheme) |
+| label_with | n/a | int | no | The with in a number defined by <a href="https://developer.microsoft.com/en-us/fabric#/styles/layout">UI Fabric Layouts</a>, Specify the with of all labels in this form (if not overwritten by column with) |
+| rows | n/a | row array | yes | All rows in the Form |
+| [row] | rows | object | min 1 | One row object in the rows array |
+| columns | row | column array | yes | All columns in this row |
+| [column] | columns | object | min 1 | One column object in the collumns array |
+| label_with | column | int | no | The with in a number defined by <a href="https://developer.microsoft.com/en-us/fabric#/styles/layout">UI Fabric Layouts</a>, Specify the with of all labels in this column |
+| css_class | column | string | no | Defines any loaded css class that overwrite the styles for this column |
+| styles | column | object | no | See <a href="https://www.reactenlightenment.com/react-jsx/5.6.html">Inline CSS in JSX</a> (not recommanedet to use) for this column |
+| controls | control | control array | yes | All controls in this column |
+| [control] | controls | object | min 1 | One control object in the controls array |
+| id | control | string | yes | Unique string in this columns array. See [Control Ids](#control-ids) |
+| title | control | string | no | Title of the control (label) |
+| title_trans | control | object | no | Translations for the title (label). See [Translation](./Translation-Localization.md) and [Translation scheme](#translation-scheme) |
+| info | control | string | no | Renders a small (i) icon on the right side that shows this html text as callout by hovering |
+| info_trans | control | object | no | Translations for the info html message. See [Translation](./Translation-Localization.md) and [Translation scheme](#translation-scheme) |
+| info_action | control | object | no | Show a link at the bottom of the info callout |
+| link | info_action | string | no | Is a absolut or relative link for the info action Link |
+| text | info_action | string | no | Is the link text for the info action link |
+| value | control | object (any) | no | Stores the value from the control as an "any" object. Can also be used as default initial value |
+| css_class | control | string | no | Defines any loaded css class that overwrite the styles for this control |
+| styles | control | object | no | See <a href="https://www.reactenlightenment.com/react-jsx/5.6.html">Inline CSS in JSX</a> (not recommanedet to use) for this control |
+| databinders | control | string array | no | Defines the databinding methods. See [Databinding](./Databinding.md) |
+| validators | control | validator array | no | Defines the used validators for this control |
+| [validator] | validators | object | min 1 | Defines an validator. See [Validators](./Validators.md) |
+| validator_type | validator | enum | yes | See [Validators](./Validators.md) |
+| message | validator | string | no | The text to show when validation fail |
+| message_trans | validator | object | no | Translations for the error message. See [Translation](./Translation-Localization.md) and [Translation scheme](#translation-scheme) |
+| value | validator | number | no (depends on validatior_type) | Any value defines limits (e.g. minValue) |
+| regex | validator | string | only for regex type | Any valid regular expression See <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp">RegExp</a> |
+| custom_type | validator | string | only for custom type | any string that defines an custom validator id. See [Validators](./Validators.md) |
+| label_position | control | enum | no (default is top) | Defines the positio of the label: right, left or top. See [Label Positions](./Label-positions.md) |
+| control_type | control | enum | yes | Defines the type of the control. See [Control types](./Control-types.md) |
+| customtype_name | control | string | no (depend on type) | Name of any custom type. For CustomButton the custom action type, and in case of a custom control the type of the custom control type. See [Custom enhancements](./Custom-enhancements.md) |
+| subrows | control | array of row | no | Can be used for Checkbox and Toggle type. This Rows are only displayd if toggle or checkbox is activated |
+| subcontrols | control | array of control | no | Can be used for Checkbox, Toggle and MUSST be used for TabContainers. In TabContainers this array defines the used Tabs. |
+| subcontrol_label_with | control | int | no | The with in a number defined by <a href="https://developer.microsoft.com/en-us/fabric#/styles/layout">UI Fabric Layouts</a>, Specify the with of all labels in the "subcontrols" (1-12) |
+| config | control | object | no | Control configuration. Depending on the Type. See
+[Control types](./Control-types.md#configuration-from-the-controls) |
+| config_trans | control | object | no | Translations for the properties in the config object. See [Translation](./Translation-Localization.md) and [Translation scheme](#translation-scheme) |
 
+### Translation scheme
+[Translation scheme](../blob/master/src/schemas/translation-schema.json)
 
-
- 
-
-### [Translation Schema](../blob/master/src/schemas/translation-schema.json)
 | Attribut Name | Type | Required | Description | Example |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 
-### [Object Translation Schema](../blob/master/src/schemas/objecttranslation-schema.json)
+### Object Translation scheme
+[Object Translation scheme](../blob/master/src/schemas/objecttranslation-schema.json)
+
 | Attribut Name | Type | Required | Description | Example |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 
