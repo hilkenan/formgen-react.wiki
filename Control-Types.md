@@ -33,6 +33,7 @@ There are many contrls build in the module. If you need some other, then you can
 Basicaly you can use in the JSON node for a control the JSON object "config". The most of the properties that are available at the props for the origin control (See column "Used Control") can be used here to configure the control. 
 
 Here a list of the properties that cannot be overwriten in the config:
+
 | Control  | Properties |
 | ------------- | ------------- |
 | DropDown |    |
