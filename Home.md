@@ -60,7 +60,7 @@ The "$schema" tag is optional. Only need when you want have intelisense support 
 A more complex form definition you can finde at [Test Form](../blob/master/src/samples/test.json)<br/>
 
 ## Form properties
-The <Form> component has the following public properties:
+The "Form" react component has the following public properties:
 
 | Property Name | Type | Required | Description |
 | ------------- | ------------- | ------------- | ------------- |
