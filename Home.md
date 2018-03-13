@@ -59,13 +59,33 @@ The "$schema" tag is optional. Only need when you want have intelisense support 
 
 A more complex form definition you can finde at [Test Form](../blob/master/src/samples/test.json)<br/>
 
+## Form properties
+The <Form> component has the following public properties:
+| Property Name | Type | Required | Description |
+| ------------- | ------------- |------------- | ------------- |
+| jsonFormData | Json object | yes | See [Form scheme](#form-scheme) |
+| customControls | DynamicControl[] | no | If control type of "custom" is used. See [Custom enhancements](./Custom-enhancements.md) |
+| customValidators | CustomValidator[] | no | If validator type of "custom" is used. See [Validators](./Validators.md) |
+| customActions | CustomActions[] | no | Actions for CustomButton. See [Custom enhancements](./Custom-enhancements.md) |
+| dataBinders | DataBinder[] | no | Databinding methods for controls. See [Databinding](./Databinding.md) | 
+| formDidMount | event: (controls:GenericFormInput[]): void | no | Event called when the form is mounted. In the parameter "controls" are all mounted Generic Controls available. See [Event handling](./Event-handling.md) |
+| onSubmitForm | event: (formData: any): void | no | Event called when SubmitButton is clicked. The used Json with filled "value" properties for the controls is set as "formData". Only called if the form is valid |
+| onInvalidSubmitForm | event: (formData: any): void | no | Event called when SubmitButton is clicked. But the form is not valid. The used Json with filled "value" properties for the controls (all those are valid at this time) set as "formData". |
+| onCancelForm | event: void | no | Event called when the "CancelButton" is clicked |
+| onCustomForm | event: (actionName: string): void | no | Event called when any "CustomButton" is clicked. the used action Name is set as "actionName" |
+| onUpdated | event:(key: string, value: any): void | no | Event then any control has updated (only if valid). The key is the full Control id (see [Control Ids](#control-ids)). the Value the object comming from the control. This value whill also be used as "value" for the JSON control property |
+| showErrorsWhenPristine | boolean | no | If true then shows the error message also direct when loaded and the form is untouched |
+| Language | string | no | If not set then the browser language is used to decide the used langauge. If you want to set any other supported language then set the two letter language identifier here (en, de, it, es, fr) |
+
 ## JSON scheme explanations
 Here a short explanation from the nodes in the scheme. Fore more Info see other parts of this documentation:
 
-### [Form scheme](../blob/master/src/schemas/jfrom-schema.json)
+### Form scheme 
+[JSON Scheme](../blob/master/src/schemas/jfrom-schema.json)
+
 | Attribut Name | Parent | Type | Required | Description |
 | ------------- | ------------- |------------- | ------------- | ------------- |
-| id | n/a | string | yes | Root identifier for the form |
+| id | n/a | string | yes | Root identifier for the form. See [Control Ids](#control-ids) |
 | title | n/a | string | no | Title of the Form |
 | theme | n/a |string | no | Theme from UI Fabric. E.g. "red" |
 | title_trans | n/a | object | no | Translations for the form title. See [Translation](./Translation-Localization.md) and [Translation scheme](#translation-scheme) |
@@ -105,22 +125,33 @@ Here a short explanation from the nodes in the scheme. Fore more Info see other 
 | subrows | control | array of row | no | Can be used for Checkbox and Toggle type. This Rows are only displayd if toggle or checkbox is activated |
 | subcontrols | control | array of control | no | Can be used for Checkbox, Toggle and MUSST be used for TabContainers. In TabContainers this array defines the used Tabs. |
 | subcontrol_label_with | control | int | no | The with in a number defined by <a href="https://developer.microsoft.com/en-us/fabric#/styles/layout">UI Fabric Layouts</a>, Specify the with of all labels in the "subcontrols" (1-12) |
-| config | control | object | no | Control configuration. Depending on the Type. See
-[Control types](./Control-types.md#configuration-from-the-controls) |
-| config_trans | control | object | no | Translations for the properties in the config object. See [Translation](./Translation-Localization.md) and [Translation scheme](#translation-scheme) |
+| config | control | object | no | Control configuration. Depending on the Type. See[Control types](./Control-types.md#configuration-from-the-controls) |
+| config_trans | control | object | no | Translations for the properties in the config object. See [Translation](./Translation-Localization.md) and [Object Translation scheme](#object-translations-scheme) |
 
 ### Translation scheme
-[Translation scheme](../blob/master/src/schemas/translation-schema.json)
+[JSON Scheme](../blob/master/src/schemas/translation-schema.json)
 
-| Attribut Name | Type | Required | Description | Example |
-| ------------- | ------------- | ------------- | ------------- | ------------- |
+| Attribut Name | Type | Description |
+| ------------- | ------------- | ------------- |
+| de | string | German translation for the given attirbute |
+| fr | string | French translation for the given attirbute |
+| en | string | English translation for the given attirbute |
+| it | string | Italien translation for the given attirbute |
+| es | string | Spanish translation for the given attirbute |
+
+The default value is in any case the origin string (e.g. "title"). This will be shown if no translation for the set langauge is available. So if you want english as default then use for "title" an english string and translate only the other needed language. The default Language must only be defined once.
 
 ### Object Translation scheme
-[Object Translation scheme](../blob/master/src/schemas/objecttranslation-schema.json)
+[JSON Scheme](../blob/master/src/schemas/objecttranslation-schema.json)
 
-| Attribut Name | Type | Required | Description | Example |
-| ------------- | ------------- | ------------- | ------------- | ------------- |
+| Attribut Name | Type | Required | Description |
+| ------------- | ------------- | ------------- | ------------- |
+| properties | array of property | yes | Array of properties that must be translated |
+| [property] | object | min 1 | Translation for a given property |
+| key | string | yes | The property name that must have an translation |
+| object_trans | object | no | Translations for the property. See [Translation](./Translation-Localization.md) and [Translation scheme](#translation-scheme) |
 
+For example see [Control types config example](./Control-types.md#example)
 
 ### Control Ids
 The Ids are used to identify an control uniquly from other controls. Internaly the id will be concatinaed. So if you have an control in a tabcontainer and a tab then the id for the control in this tab look like:

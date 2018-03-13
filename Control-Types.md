@@ -69,7 +69,17 @@ If you want to an placeholder in the Texbox then see the documentation for it (<
     "control_type": [ "Textbox" ],
     "config": {
         "placeholder": "This is my placeholder Text"
-    }
+    },
+    "config_trans": {
+        "properties": [{
+            "key": "placeholder",
+            "object_trans": {
+                "de": "Placeholder DE",
+                "fr": "Placeholder FR",
+                "it": "Placeholder IT"
+            }
+        }]					
+    }    
 }]
 ```
 ### Databinding and Events
