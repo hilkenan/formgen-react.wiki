@@ -9,7 +9,7 @@ There are many contrls build in the module. If you need some other, then you can
 | ComboBox |   |   |   |
 | ChoiceGroup |   |   |   |
 | Checkbox |   |   |   |
-| Textbox |   |   |   |
+| Textbox | Textbox | <a href="https://developer.microsoft.com/en-us/fabric#/components/textfield">UI Fabric TextField</a> | Can also be used for Number Input and validate it. See [Validation](./Validators.md)  |
 | RichtTex |   |   |   |
 | MaskedTextbox |   |   |   |
 | DatePicker |   |   |   |
