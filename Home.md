@@ -58,3 +58,36 @@ The "$schema" tag is optional. Only need when you want have intelisense support 
 [Object Translation](../blob/master/src/schemas/objecttranslation-schema.json)<br/>
 
 A more complex form definition you can finde at [Test Form](../blob/master/src/samples/test.json)<br/>
+
+## JSON Schema Explanations
+Here a short explanation from the nodes in the schemas. Fore more Info see other parts of this documentation:
+
+### [Form Schema](../blob/master/src/schemas/jfrom-schema.json)
+| Attribut Name | Type | Required | Description |
+| ------------- | ------------- | ------------- | ------------- |
+| id | string | yes | Root identifier for the form |
+| title | string | no | Title of the Form |
+| theme | string | no | Theme from UI Fabric. E.g. "red" |
+| title_trans | object | no | Translations for the Form title |
+| rows | row array | yes | All rows in the Form |
+| label_with | int | no | The with in a number defined by <a href="https://developer.microsoft.com/en-us/fabric#/styles/layout">UI Fabric Layouts</a> |
+
+
+
+ 
+
+### [Translation Schema](../blob/master/src/schemas/translation-schema.json)
+| Attribut Name | Type | Required | Description | Example |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+
+### [Object Translation Schema](../blob/master/src/schemas/objecttranslation-schema.json)
+| Attribut Name | Type | Required | Description | Example |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+
+
+### Control Ids
+The Ids are used to identify an control uniquly from other controls. Internaly the id will be concatinaed. So if you have an control in a tabcontainer and a tab then the id for the control in this tab look like:
+
+"formId.TabContainerId.TabId.controlid"
+
+But you only need to add "controlid" in the control id attribute. The Id full Id will be used for [Databinding](./Databinding.md).
