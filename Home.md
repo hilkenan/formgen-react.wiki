@@ -64,10 +64,10 @@ The <Form> component has the following public properties:
 | Property Name | Type | Required | Description |
 | ------------- | ------------- | ------------- | ------------- |
 | jsonFormData | Json object | yes | See [Form scheme](#form-scheme) |
-| customControls | DynamicControl[] | no | If control type of "custom" is used. See [Custom enhancements](./Custom-enhancements.md) |
-| customValidators | CustomValidator[] | no | If validator type of "custom" is used. See [Validators](./Validators.md) |
-| customActions | CustomActions[] | no | Actions for CustomButton. See [Custom enhancements](./Custom-enhancements.md) |
-| dataBinders | DataBinder[] | no | Databinding methods for controls. See [Databinding](./Databinding.md) | 
+| customControls | array DynamicControl | no | If control type of "custom" is used. See [Custom enhancements](./Custom-enhancements.md) |
+| customValidators | array CustomValidator | no | If validator type of "custom" is used. See [Validators](./Validators.md) |
+| customActions | array CustomActions | no | Actions for CustomButton. See [Custom enhancements](./Custom-enhancements.md) |
+| dataBinders | array DataBinder | no | Databinding methods for controls. See [Databinding](./Databinding.md) | 
 | formDidMount | event: (controls:GenericFormInput[]): void | no | Event called when the form is mounted. In the parameter "controls" are all mounted Generic Controls available. See [Event handling](./Event-handling.md) |
 | onSubmitForm | event: (formData: any): void | no | Event called when SubmitButton is clicked. The used Json with filled "value" properties for the controls is set as "formData". Only called if the form is valid |
 | onInvalidSubmitForm | event: (formData: any): void | no | Event called when SubmitButton is clicked. But the form is not valid. The used Json with filled "value" properties for the controls (all those are valid at this time) set as "formData". |
