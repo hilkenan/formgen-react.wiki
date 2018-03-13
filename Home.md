@@ -62,7 +62,7 @@ A more complex form definition you can finde at [Test Form](../blob/master/src/s
 ## Form properties
 The <Form> component has the following public properties:
 | Property Name | Type | Required | Description |
-| ------------- | ------------- |------------- | ------------- |
+| ------------- | ------------- | ------------- | ------------- |
 | jsonFormData | Json object | yes | See [Form scheme](#form-scheme) |
 | customControls | DynamicControl[] | no | If control type of "custom" is used. See [Custom enhancements](./Custom-enhancements.md) |
 | customValidators | CustomValidator[] | no | If validator type of "custom" is used. See [Validators](./Validators.md) |
