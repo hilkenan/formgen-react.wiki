@@ -61,6 +61,7 @@ A more complex form definition you can finde at [Test Form](../blob/master/src/s
 
 ## Form properties
 The <Form> component has the following public properties:
+
 | Property Name | Type | Required | Description |
 | ------------- | ------------- | ------------- | ------------- |
 | jsonFormData | Json object | yes | See [Form scheme](#form-scheme) |
