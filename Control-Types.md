@@ -2,9 +2,8 @@
 There are many contrls build in the module. If you need some other, then you can add your own control and used it togehter with the OOB Controls. Therefore see:<br>
 [Custom Enhancements](./Custom-Enhancements.md)<br/>
 
-
-| JSON Enum  | Description | Used Control | Not overridable properties | Comment |
-| ------------- | ------------- | ------------- |------------- |------------- |
+| JSON Enum  | Description | Implemented Control | Comment |
+| ------------- | ------------- | ------------- |------------- |
 | DropDown |    |   |   |
 | CascadingDropDown |   |   |   |
 | ComboBox |   |   |   |
