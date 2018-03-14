@@ -37,7 +37,7 @@ controls. Here the steps and examples how to do this:
 
 -   Use the typeName on any control in your JSON definition as “control_type”
 
--   Not your control will rendered at this place
+-   Now your control will rendered at this place
 
 ### Example
 
@@ -58,28 +58,78 @@ ReactDOM.render(
  document.getElementById('form') as HTMLElement
 );
 ```
-JSON Definition for thos tow controls:
+JSON Definition for thos two controls:
 ```JSON
 {
-     "id": "testform",
-     "title": "Test",
-     "rows": [{
-          "columns": [{
-               "controls": [{
-                    "id": "Test1",
-                    "title": "Test Control 1",
-                    "control_type": [ "MyCustomControl1" ]
-               },{
-                    "id": "Test2",
-                    "title": "Test Control 2",
-                    "control_type": [ "MyCustomControl2" ]
-               },{
-                    "id": "submit",
-                    "control_type": ["SubmitButton"]
-               }]
-          }]
-     }]
+    "id": "testform",
+    "title": "Test",
+    "rows": [{
+        "columns": [{
+            "controls": [{
+                "id": "Test1",
+                "title": "Test Control 1",
+                "control_type": [ "MyCustomControl1" ]
+            },{
+                "id": "Test2",
+                "title": "Test Control 2",
+                "control_type": [ "MyCustomControl2" ]
+            },{
+                "id": "submit",
+                "control_type": ["SubmitButton"]
+            }]
+        }]
+    }]
 }
 ```
 
 ## Custom Validators
+If you want to use a custom validation on any control (all controls support custom validation). Then follows this steps:
+- Create a object that implements the interface IValidator (takes a value parameter and return a string that will be show as error message. If blank is returned then its valid)
+-   Create new array of CustomValidator. Add a new object:
+    -   typeName: Any unique identifying string in the form. This string you can use then as validator_type in the JSON “validator” object. Important: Do
+        not use the type name of an standard validator. This is unsupported.
+    -   validatorType: The type of your Validator
+-   Set this array as parameter to the Form components customValidators property.
+-   Use the typeName on any validator in your JSON definition as “validator_type”
+
+-   Now your validator will validate the control where it is defined.
+
+### Example
+Definition for the customValidators (here are two validators implemented):
+```ts
+const customValidators:CustomValidator[] = [
+ { typeName: "MyValidator1", validatorType: CustomValidator1 },
+ { typeName: "MyValidator2", validatorType: CustomValidator2 },
+];
+```
+Form Definition to set the customControl:
+```tsx
+ReactDOM.render(
+ <Form 
+ customValidators={ customValidators }
+ jsonFormData={jsonForm} />,
+ document.getElementById('form') as HTMLElement
+);
+```
+JSON Definition for thos two validators:
+```JSON
+{
+    "id": "testform",
+    "title": "Test",
+    "rows": [{
+        "columns": [{
+            "controls": [{
+                "id": "Test1",
+                "title": "Test Control 1",
+                "control_type": [ "Textbox" ],
+                "validators": [{
+                    "validator_type": [ "MyValidator1" ]
+                },{
+                    "validator_type": [ "MyValidator2" ]
+                }]
+            }]
+        }]
+    }]
+}
+```
+
