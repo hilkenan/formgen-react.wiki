@@ -1,68 +1,87 @@
-## Control Types and enhancing it
-There are many contrls build in the module. If you need some other, then you can add your own control and used it togehter with the OOB Controls. Therefore see:<br>
-[Custom Enhancements](./Custom-Enhancements.md)<br/>
+Standard Control Types
+----------------------
 
-| JSON Enum  | Description | Implemented Control | Comment |
-| ------------- | ------------- | ------------- |------------- |
-| DropDown |    |   |   |
-| CascadingDropDown |   |   |   |
-| ComboBox |   |   |   |
-| ChoiceGroup |   |   |   |
-| Checkbox |   |   |   |
-| Textbox | Textbox | <a href="https://developer.microsoft.com/en-us/fabric#/components/textfield">UI Fabric TextField</a> | Can also be used for Number Input and validate it. See [Validation](./Validators.md)  |
-| RichtTex |   |   |   |
-| MaskedTextbox |   |   |   |
-| DatePicker |   |   |   |
-| Time |   |   |   |
-| InfoText |   |   |   |
-| Rating |   |   |   |
-| Slider |   |   |   |
-| SpinButton |   |   |   |
-| Toggle |   |   |   |
-| TabContainer |   |   |   |
-| Tab |   |   |   |
-| SubmitButton |   |   |   |
-| CancelButton |   |   |   |
-| CustomButton |   |   |   |
-| PeoplePicker |   |   |   |
-| DateTimePicker |   |   |   |
-| TimePicker |   |   |   |
-| Custom  | See [Custom Enhancements](./Custom-Enhancements.md) |   |   |
+There are many controls build in the module. If you need some other, then you
+can add your own control and used it together with the default Controls.
+Therefore see: [Custom Enhancements](./Custom-Enhancements.md)
 
-## Configuration from the Controls
-Basicaly you can use in the JSON node for a control the JSON object "config". The most of the properties that are available at the props for the origin control (See column "Used Control") can be used here to configure the control. 
+ 
 
-Here a list of the properties that cannot be overwriten in the config:
+| JSON Enum         | Description                                                                                         | [Data binding](Databinding)                                      | Implemented control                                                                                                                                                         | Comment                                                                                                                                                                                                                                                                                                                                                                 |
+|-------------------|-----------------------------------------------------------------------------------------------------|------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| DropDown          | Drop down to show option list                                                                       | Sync and Async                                                   | [UI Fabric Dropdown                                                                                                                                                         | The property “options” can also be used to load the options                                                                                                                                                                                                                                                                                                             |
+|                   |                                                                                                     |                                                                  | ](https://developer.microsoft.com/en-us/fabric\#/components/dropdown)                                                                                                       |                                                                                                                                                                                                                                                                                                                                                                         |
+| CascadingDropDown | Cascading Drop down shows multiple Lists cascaded together. Can also disable entries.               | Sync and Async                                                   | [Rc cascader](https://github.com/react-component/cascader)                                                                                                                  | Stores the selected entry as JSON object. All returned options must be the format defined from rc-cascader. Set “theme” has no impact on this control                                                                                                                                                                                                                   |
+| ComboBox          | Combo box. Allow search and autocomplete a list of options                                          | Sync and Async                                                   | [UI Fabric ComboBox](ttps://developer.microsoft.com/en-us/fabric#/components/ComboB)                                                                                        | The property “options” can also be used to load the options                                                                                                                                                                                                                                                                                                             |
+| ChoiceGroup       | Show a group of radio buttons. Only one can be choose                                               |                                                                  |                                                                                                                                                                             |                                                                                                                                                                                                                                                                                                                                                                         |
+| Checkbox          | Shows a checkbox. If required validator used. Then its valid if checked.                            |                                                                  | [UI Fabric Checkbox                                                                                                                                                         | Supports “subrows” and “subcontrols”                                                                                                                                                                                                                                                                                                                                    |
+|                   |                                                                                                     |                                                                  | ](https://developer.microsoft.com/en-us/fabric#/components/checkbox)                                                                                                        |                                                                                                                                                                                                                                                                                                                                                                         |
+| Textbox           | Show Textbox. Can also used for entering Numbers. For masking use MasktedTextobx                    |                                                                  | [UI Fabric TextField](https://developer.microsoft.com/en-us/fabric#/components/textfield)                                                                                   | Can also be used for number input and validate it. See [Validation](./Validators.md)                                                                                                                                                                                                                                                                                    |
+| RichtTex          | Shows a rich text box entry. Return html as value.                                                  |                                                                  | [react-quill](https://github.com/zenoamaro/react-quill)                                                                                                                     | No unit test possible with quill. Set “theme” has no impact on this control. In the options “theme” can be set.  Use “snow” or “bubble” as theme.                                                                                                                                                                                                                       |
+| MaskedTextbox     | Show a masked text box. See how to mask: [Pattern](https://github.com/insin/inputmask-core#pattern) |                                                                  | [react-maskedinput](https://github.com/insin/react-maskedinput)                                                                                                             | Set “theme” has no impact on this control                                                                                                                                                                                                                                                                                                                               |
+| DatePicker        | Shows an Datepicker. Return the value as UTC date formatted.                                        |                                                                  | [UI Fabric DatePicker](https://developer.microsoft.com/en-us/fabric#/components/datepicker)                                                                                 | Is localized over the set language for the form.                                                                                                                                                                                                                                                                                                                        |
+| Time              | Masked time entry box. With or without seconds in the format hh:mm:ss or hh:mm                      |                                                                  | [react-maskedinput](https://github.com/insin/react-maskedinput)                                                                                                             | Return absolute seconds calculated form 00:00. “hideSeconds” as set if seconds are shown or not.                                                                                                                                                                                                                                                                        |
+| InfoText          | Shows only an html formatted info Text                                                              |                                                                  | [UI Fabric Label](https://developer.microsoft.com/en-us/fabric#/components/label)                                                                                           | Use the “title” to set the text. There you can use html to format it.                                                                                                                                                                                                                                                                                                   |
+| Rating            | Show a rating (stars) control. Store the rate as integer                                            |                                                                  | [UI Fabric Rating](https://developer.microsoft.com/en-us/fabric#/components/rating)                                                                                         |                                                                                                                                                                                                                                                                                                                                                                         |
+| Slider            | Show a slider to set a number value                                                                 |                                                                  | [UI Fabric Slider](https://developer.microsoft.com/en-us/fabric#/components/slider)                                                                                         |                                                                                                                                                                                                                                                                                                                                                                         |
+| SpinButton        | Show a spin button with a up and down arrow. A Suffix can be set over the “config”                  |                                                                  | [UI Fabric SpinButton](https://developer.microsoft.com/en-us/fabric#/components/spinbutton)                                                                                 | On top of the Properties from UI Fabric also “sufix” can be used in the “config”. E.g “%”. Then the spinbutton can set percentage values (with setp you can set the step of the number count)                                                                                                                                                                           |
+| Toggle            | Similar like a checkbox, but shows a toggle                                                         | <https://developer.microsoft.com/en-us/fabric#/components/toggl> | [UI Fabric Toggle                                                                                                                                                           | Supports “subrows” and “subcontrols”                                                                                                                                                                                                                                                                                                                                    |
+|                   |                                                                                                     |                                                                  | ]                                                                                                                                                                           |                                                                                                                                                                                                                                                                                                                                                                         |
+| TabContainer      | Has to be used as parent from the “Tab”.                                                            |                                                                  | [UI Fabric Pivot                                                                                                                                                            | Set the used “Tabs” as “subcontrols”. All other type of controls are ignored. Also “subrows” are ignored                                                                                                                                                                                                                                                                |
+|                   |                                                                                                     |                                                                  | ](https://developer.microsoft.com/en-us/fabric#/components/pivot)                                                                                                           |                                                                                                                                                                                                                                                                                                                                                                         |
+| Tab               | Show a Tab inside the “Tabcontainer”. Display when active the defined “subcontrols” or “subrows”    |                                                                  | [UI Fabric PivotItem](https://developer.microsoft.com/en-us/fabric#/components/piv)                                                                                         | Must have as parent control a “TabContainer”                                                                                                                                                                                                                                                                                                                            |
+| SubmitButton      | Shows an PrimaryButton. Call the event onSubmitForm                                                 |                                                                  | [UI Fabric PrimaryButton](https://developer.microsoft.com/en-us/fabric#/components/button)                                                                                  | If the form is valid then the button is activated. If not valid then it is disabled. When no “title” is set then it used a default translated text (”send”).                                                                                                                                                                                                            |
+| CancelButton      | Show an DefaultButton. Call the event onCancelForm                                                  |                                                                  | [UI Fabric DefaultButton](https://developer.microsoft.com/en-us/fabric#/components/but)                                                                                     |                                                                                                                                                                                                                                                                                                                                                                         |
+| CustomButton      | Show an DefaultButton. Call an action in the “customActions” property from the Form Component       |                                                                  | [UI Fabric DefaultButton]                                                                                                                                                   | Define in the JSON attribute “customtype_name” the “typeName” from the “customActions” that should be called at clicking. The formData set in this moment is take over as parameter.                                                                                                                                                                                    |
+| PeoplePicker      | Show an PeoplePicker                                                                                | AsyncFilter                                                      | [UI Fabric PeopelPicker](ttps://developer.microsoft.com/en-us/fabric#/components/peoplepicker)                                                                              | Retrieve any Persons filtered with the Data binder “filteredPeoples”. See [Data binding](Databinding).                                                                                                                                                                                                                                                                  |
+| DateTimePicker    | Shows and DatePicker and a TimePicker Control                                                       |                                                                  | [UI Fabric DatePicker](https://developer.microsoft.com/en-us/fabric#/components/datepicker) and [react-times](https://github.com/ecmadao/react-times/blob/master/README.md) | Set “theme” has only impact on the date picker control, not on the time picker. In the config you can set “theme” “classic” or “material” and  “colorPalette” "dark" or "light". The config has both properties combined. In addition of those properties comes the “defaultDateTime”. This sets the DateTime when loaded. If not set, then it use the current DateTime |
+| TimePicker        | Shows a time Picker. classic style. With material you get a time picker in the UI Material style.   |                                                                  | [react-times]                                                                                                                                                               | Set “theme” has only impact on the date picker control, not on the time picker. In the config you can set “theme” “classic” or “material” and  “colorPalette” "dark" or "light". The config has both properties combined. In addition of those properties comes the “defaultDateTime”. This sets the DateTime when loaded. If not set, then it use the current DateTime |
+| Custom            | See [Custom Enhancements](./Custom-Enhancements.md)                                                 |                                                                  |                                                                                                                                                                             | Custom Controls has to inherit from [FormBaseInput](../blob/master/src/formBaseInput/FormBaseInput.ts) and set to the customControls Property from the Form. The “typeName” defines the control_type name for the control                                                                                                                                               |
 
-| Control  | Properties |
-| ------------- | ------------- |
-| DropDown |    |
-| CascadingDropDown |   |
-| ComboBox |   |
-| ChoiceGroup |   |
-| Checkbox |   |
-| Textbox |   |
-| RichtTex |   |
-| MaskedTextbox |   |
-| DatePicker |   |
-| Time |   |
-| InfoText |   |
-| Rating |   |
-| Slider |   |
-| SpinButton |   |
-| Toggle |   |
-| TabContainer |   |
-| Tab |   |
-| SubmitButton |   |
-| CancelButton |   |
-| CustomButton |   |
-| PeoplePicker |   |
-| DateTimePicker |   |
-| TimePicker |   |
+Configuration from the Controls
+-------------------------------
+
+Basically you can use in the JSON node for a control the JSON object "config".
+The most of the properties that are available at the props for the origin
+control (See column "Implemented Control") can be used here to configure the
+control.
+
+Here a list of the properties that **cannot **be overwrite in the config:
+
+| Control           | Properties / Events                                                                                                                    |
+|-------------------|----------------------------------------------------------------------------------------------------------------------------------------|
+| DropDown          | id, onChanged, errorMessage, label, selectedKey                                                                                        |
+| CascadingDropDown | id, options                                                                                                                            |
+| ComboBox          | id, errorMessage, onChanged, value, label, selectedKey                                                                                 |
+| ChoiceGroup       | id, onChange, label, selectedKey                                                                                                       |
+| Checkbox          | id, key, label, name, onChange                                                                                                         |
+| Textbox           | id, key, label, name, onBeforeChange, errorMessage                                                                                     |
+| RichtTex          | id, key, onChange                                                                                                                      |
+| MaskedTextbox     | id, key, name, label, onChange                                                                                                         |
+| DatePicker        | key, strings, formatDate, label, value, onSelectDate                                                                                   |
+| Time              | Non can be set at config. Only “hideSeconds” is allowed                                                                                |
+| InfoText          | id, key                                                                                                                                |
+| Rating            | id, key, label, onChanged                                                                                                              |
+| Slider            | label, key, onChange                                                                                                                   |
+| SpinButton        | key, label, onValidate, onIncrement, onDecrement                                                                                       |
+| Toggle            | id, key, label, onChanged                                                                                                              |
+| TabContainer      | key                                                                                                                                    |
+| Tab               | key                                                                                                                                    |
+| SubmitButton      | key, type, disabled                                                                                                                    |
+| CancelButton      | key                                                                                                                                    |
+| CustomButton      | key                                                                                                                                    |
+| PeoplePicker      | key, onRemoveSuggestion, onResolveSuggestions, className, selectedItems, onChange, getTextFromItem, onEmptyInputFocus, onValidateInput |
+| DateTimePicker    | DatePicker: key, strings, formatDate, label, value, onSelectDate                                                                       |
+| TimePicker        | trigger, focused, onFocusChange, onHourChange, onMinuteChange, onTimeChange, language, time                                            |
 
 ### Example
-If you want to an placeholder in the Texbox then see the documentation for it (<a href="https://developer.microsoft.com/en-us/fabric#/components/textfield">TextField</a>) go to the example with placholder at "TextField with Placeholder" there you finde that you can use "placeholder" as property. so you JSON look like:
-```JSON
+
+If you want to an placeholder in the Textbox then see the documentation for it
+(TextField) go to the example with placeholder at "TextField with Placeholder"
+there you find that you can use "placeholder" as property. so you JSON look
+like:
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ json
 "controls": [{
     "id": "text",
     "title": "Textbox",
@@ -78,14 +97,51 @@ If you want to an placeholder in the Texbox then see the documentation for it (<
                 "fr": "Placeholder FR",
                 "it": "Placeholder IT"
             }
-        }]					
+        }]                  
     }    
 }]
-```
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 ### Databinding and Events
-You cannot catch events here or binding data. See:<br/>
-Events: [Even handling](./Event-handling.md)<br/>
+
+You cannot catch events here or binding data. See:  
+Events: [Even handling](./Event-handling.md)  
 Databinding: [Databinding](./Databinding.md)
 
 ### Translation
-If you need to translate some confi properties you can use the "config_trans" to do that. More Info see [Translations](./Translation-Localization)
+
+If you need to translate some config properties you can use the "config_trans"
+to do that. More Info see [Translations](./Translation-Localization) or
+[Home](./Home.md#object-translation-scheme)
+
+Validation
+----------
+
+Not all controls can used with all validators. See here a list of usable
+validation combinations:
+
+| Control Name      | Required    | isInteger             | isNumber | minValue           | maxValue           | length               | regex | minLength            | maxLength            |
+|-------------------|-------------|-----------------------|----------|--------------------|--------------------|----------------------|-------|----------------------|----------------------|
+| DropDown          | x           | x (key)               | x (key)  | x                  | x                  |                      |       |                      |                      |
+| CascadingDropDown | x           |                       |          |                    |                    | x (selected items)   | x     | x (selected items)   | x (selected items)   |
+| ComboBox          | x           | x (key)               | x (key)  | x                  | x                  |                      |       |                      |                      |
+| ChoiceGroup       | x           | x (key)               | x (key)  | x                  | x                  |                      |       |                      |                      |
+| Checkbox          | x (Checked) |                       |          |                    |                    |                      |       |                      |                      |
+| Textbox           | x           | x                     | x        | x                  | x                  | x                    | x     | x                    | x                    |
+| RichtTex          | x           |                       |          |                    |                    | x                    | x     | x                    | x                    |
+| MaskedTextbox     | x           | (use “11” as Mask)    | x        |                    |                    | x                    | x     | x                    | x                    |
+| DatePicker        | x           |                       |          |                    |                    | x                    | x     | x                    | x                    |
+| Time              | x           |                       |          | x (amount Seconds) | x (amount Seconds) |                      |       |                      |                      |
+| InfoText          |             |                       |          |                    |                    |                      |       |                      |                      |
+| Rating            | x           |                       |          | x                  | x                  |                      |       |                      |                      |
+| Slider            | x           |                       |          | x                  | x                  |                      |       |                      |                      |
+| SpinButton        | x           | Only numbers possible | x        | x                  | x                  |                      |       |                      |                      |
+| Toggle            | x (On)      |                       |          |                    |                    |                      |       |                      |                      |
+| TabContainer      |             |                       |          |                    |                    |                      |       |                      |                      |
+| Tab               |             |                       |          |                    |                    |                      |       |                      |                      |
+| SubmitButton      |             |                       |          |                    |                    |                      |       |                      |                      |
+| CancelButton      |             |                       |          |                    |                    |                      |       |                      |                      |
+| CustomButton      |             |                       |          |                    |                    |                      |       |                      |                      |
+| PeoplePicker      | x           |                       |          |                    |                    | x (selected persons) | x     | x (selected persons) | x (selected persons) |
+| DateTimePicker    | x           |                       |          |                    |                    | x                    | x     | x                    | x                    |
+| TimePicker        | x           |                       |          |                    |                    | x                    | x     | x                    | x                    |

@@ -73,7 +73,6 @@ The "Form" react component has the following public properties:
 | onSubmitForm | event: (formData: any): void | no | Event called when SubmitButton is clicked. The used Json with filled "value" properties for the controls is set as "formData". Only called if the form is valid |
 | onInvalidSubmitForm | event: (formData: any): void | no | Event called when SubmitButton is clicked. But the form is not valid. The used Json with filled "value" properties for the controls (all those are valid at this time) set as "formData". |
 | onCancelForm | event: void | no | Event called when the "CancelButton" is clicked |
-| onCustomForm | event: (actionName: string): void | no | Event called when any "CustomButton" is clicked. the used action Name is set as "actionName" |
 | onUpdated | event:(key: string, value: any): void | no | Event then any control has updated (only if valid). The key is the full Control id (see [Control Ids](#control-ids)). the Value the object comming from the control. This value whill also be used as "value" for the JSON control property |
 | showErrorsWhenPristine | boolean | no | If true then shows the error message also direct when loaded and the form is untouched |
 | Language | string | no | If not set then the browser language is used to decide the used langauge. If you want to set any other supported language then set the two letter language identifier here (en, de, it, es, fr) |
