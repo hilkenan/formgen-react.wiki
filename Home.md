@@ -123,7 +123,7 @@ Here a short explanation from the nodes in the scheme. Fore more Info see other 
 | subrows | control | array of row | no | Can be used for Checkbox and Toggle type. This Rows are only displayd if toggle or checkbox is activated |
 | subcontrols | control | array of control | no | Can be used for Checkbox, Toggle and MUSST be used for TabContainers. In TabContainers this array defines the used Tabs. |
 | subcontrol_label_with | control | int | no | The with in a number defined by <a href="https://developer.microsoft.com/en-us/fabric#/styles/layout">UI Fabric Layouts</a>, Specify the with of all labels in the "subcontrols" (1-12) |
-| config | control | object | no | Control configuration. Depending on the Type. See[Control types](./Control-types#configuration-from-the-controls) |
+| config | control | object | no | Control configuration. Depending on the Type. See [Control types](./Control-types#configuration-from-the-controls) |
 | config_trans | control | object | no | Translations for the properties in the config object. See [Translation](./Translation-Localization) and [Object Translation scheme](#object-translations-scheme) |
 
 ### Translation scheme
@@ -156,4 +156,4 @@ The Ids are used to identify an control uniquly from other controls. Internaly t
 
 "formId.TabContainerId.TabId.controlid"
 
-But you only need to add "controlid" in the control id attribute. The Id full Id will be used for [Databinding](./Databinding).
+But you only need to add "controlid" in the control id attribute. The full control id will be used for [Databinding](./Databinding).
