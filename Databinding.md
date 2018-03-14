@@ -34,6 +34,7 @@ The type name is the full control name + the bindign property name. E.g. if your
 ```
 
 ## Example
+Definition for the dataBinders (here are tree databinders implemented):
 
 ```ts
 const binders:DataBinder[] = [{
