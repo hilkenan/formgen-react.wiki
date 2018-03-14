@@ -63,11 +63,11 @@ The "Form" react component has the following public properties:
 | Property Name | Type | Required | Description |
 | ------------- | ------------- | ------------- | ------------- |
 | jsonFormData | Json object | yes | See [Form scheme](#form-scheme) |
-| customControls | DynamicControl[] | no | If control type of "custom" is used. See [Custom enhancements](./Custom-enhancements.md) |
-| customValidators | CustomValidator[] | no | If validator type of "custom" is used. See [Validators](./Validators.md) |
-| customActions | CustomActions[] | no | Actions for CustomButton. See [Custom enhancements](./Custom-enhancements.md) |
-| dataBinders | DataBinder[] | no | Databinding methods for controls. See [Databinding](./Databinding.md) | 
-| formDidMount | event: (controls:GenericFormInput[]): void | no | Event called when the form is mounted. In the parameter "controls" are all mounted Generic Controls available. See [Event handling](./Event-handling.md) |
+| customControls | DynamicControl[] | no | If control type of "custom" is used. See [Custom enhancements](./Custom-enhancements) |
+| customValidators | CustomValidator[] | no | If validator type of "custom" is used. See [Validators](./Validators) |
+| customActions | CustomActions[] | no | Actions for CustomButton. See [Custom enhancements](./Custom-enhancements) |
+| dataBinders | DataBinder[] | no | Databinding methods for controls. See [Databinding](./Databinding) | 
+| formDidMount | event: (controls:GenericFormInput[]): void | no | Event called when the form is mounted. In the parameter "controls" are all mounted Generic Controls available. See [Event handling](./Event-handling) |
 | onSubmitForm | event: (formData: any): void | no | Event called when SubmitButton is clicked. The used Json with filled "value" properties for the controls is set as "formData". Only called if the form is valid |
 | onInvalidSubmitForm | event: (formData: any): void | no | Event called when SubmitButton is clicked. But the form is not valid. The used Json with filled "value" properties for the controls (all those are valid at this time) set as "formData". |
 | onCancelForm | event: void | no | Event called when the "CancelButton" is clicked |
@@ -86,7 +86,7 @@ Here a short explanation from the nodes in the scheme. Fore more Info see other 
 | id | n/a | string | yes | Root identifier for the form. See [Control Ids](#control-ids) |
 | title | n/a | string | no | Title of the Form |
 | theme | n/a |string | no | Theme from UI Fabric. E.g. "red" |
-| title_trans | n/a | object | no | Translations for the form title. See [Translation](./Translation-Localization.md) and [Translation scheme](#translation-scheme) |
+| title_trans | n/a | object | no | Translations for the form title. See [Translation](./Translation-Localization) and [Translation scheme](#translation-scheme) |
 | label_with | n/a | int | no | The with in a number defined by <a href="https://developer.microsoft.com/en-us/fabric#/styles/layout">UI Fabric Layouts</a>, Specify the with of all labels in this form (if not overwritten by column with) |
 | rows | n/a | row array | yes | All rows in the Form |
 | [row] | rows | object | min 1 | One row object in the rows array |
@@ -99,32 +99,32 @@ Here a short explanation from the nodes in the scheme. Fore more Info see other 
 | [control] | controls | object | min 1 | One control object in the controls array |
 | id | control | string | yes | Unique string in this columns array. See [Control Ids](#control-ids) |
 | title | control | string | no | Title of the control (label) |
-| title_trans | control | object | no | Translations for the title (label). See [Translation](./Translation-Localization.md) and [Translation scheme](#translation-scheme) |
+| title_trans | control | object | no | Translations for the title (label). See [Translation](./Translation-Localization) and [Translation scheme](#translation-scheme) |
 | info | control | string | no | Renders a small (i) icon on the right side that shows this html text as callout by hovering |
-| info_trans | control | object | no | Translations for the info html message. See [Translation](./Translation-Localization.md) and [Translation scheme](#translation-scheme) |
+| info_trans | control | object | no | Translations for the info html message. See [Translation](./Translation-Localization) and [Translation scheme](#translation-scheme) |
 | info_action | control | object | no | Show a link at the bottom of the info callout |
 | link | info_action | string | no | Is a absolut or relative link for the info action Link |
 | text | info_action | string | no | Is the link text for the info action link |
 | value | control | object (any) | no | Stores the value from the control as an "any" object. Can also be used as default initial value |
 | css_class | control | string | no | Defines any loaded css class that overwrite the styles for this control |
 | styles | control | object | no | See <a href="https://www.reactenlightenment.com/react-jsx/5.6.html">Inline CSS in JSX</a> (not recommanedet to use) for this control |
-| databinders | control | string array | no | Defines the databinding methods. See [Databinding](./Databinding.md) |
+| databinders | control | string array | no | Defines the databinding methods. See [Databinding](./Databinding) |
 | validators | control | validator array | no | Defines the used validators for this control |
-| [validator] | validators | object | min 1 | Defines an validator. See [Validators](./Validators.md) |
-| validator_type | validator | enum | yes | See [Validators](./Validators.md) |
+| [validator] | validators | object | min 1 | Defines an validator. See [Validators](./Validators) |
+| validator_type | validator | enum | yes | See [Validators](./Validators) |
 | message | validator | string | no | The text to show when validation fail |
-| message_trans | validator | object | no | Translations for the error message. See [Translation](./Translation-Localization.md) and [Translation scheme](#translation-scheme) |
+| message_trans | validator | object | no | Translations for the error message. See [Translation](./Translation-Localization) and [Translation scheme](#translation-scheme) |
 | value | validator | number | no (depends on validatior_type) | Any value defines limits (e.g. minValue) |
 | regex | validator | string | only for regex type | Any valid regular expression See <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp">RegExp</a> |
-| custom_type | validator | string | only for custom type | any string that defines an custom validator id. See [Validators](./Validators.md) |
-| label_position | control | enum | no (default is top) | Defines the positio of the label: right, left or top. See [Label Positions](./Control-rendering.md#label-positions) |
-| control_type | control | enum | yes | Defines the type of the control. See [Control types](./Control-types.md) |
-| customtype_name | control | string | no (depend on type) | Name of any custom type. For CustomButton the custom action type, and in case of a custom control the type of the custom control type. See [Custom enhancements](./Custom-enhancements.md) |
+| custom_type | validator | string | only for custom type | any string that defines an custom validator id. See [Validators](./Validators) |
+| label_position | control | enum | no (default is top) | Defines the positio of the label: right, left or top. See [Label Positions](./Control-rendering#label-positions) |
+| control_type | control | enum | yes | Defines the type of the control. See [Control types](./Control-types) |
+| customtype_name | control | string | no (depend on type) | Name of any custom type. For CustomButton the custom action type, and in case of a custom control the type of the custom control type. See [Custom enhancements](./Custom-enhancements) |
 | subrows | control | array of row | no | Can be used for Checkbox and Toggle type. This Rows are only displayd if toggle or checkbox is activated |
 | subcontrols | control | array of control | no | Can be used for Checkbox, Toggle and MUSST be used for TabContainers. In TabContainers this array defines the used Tabs. |
 | subcontrol_label_with | control | int | no | The with in a number defined by <a href="https://developer.microsoft.com/en-us/fabric#/styles/layout">UI Fabric Layouts</a>, Specify the with of all labels in the "subcontrols" (1-12) |
-| config | control | object | no | Control configuration. Depending on the Type. See[Control types](./Control-types.md#configuration-from-the-controls) |
-| config_trans | control | object | no | Translations for the properties in the config object. See [Translation](./Translation-Localization.md) and [Object Translation scheme](#object-translations-scheme) |
+| config | control | object | no | Control configuration. Depending on the Type. See[Control types](./Control-types#configuration-from-the-controls) |
+| config_trans | control | object | no | Translations for the properties in the config object. See [Translation](./Translation-Localization) and [Object Translation scheme](#object-translations-scheme) |
 
 ### Translation scheme
 [JSON Scheme](../blob/master/src/schemas/translation-schema.json)
@@ -147,13 +147,13 @@ The default value is in any case the origin string (e.g. "title"). This will be 
 | properties | array of property | yes | Array of properties that must be translated |
 | [property] | object | min 1 | Translation for a given property |
 | key | string | yes | The property name that must have an translation |
-| object_trans | object | no | Translations for the property. See [Translation](./Translation-Localization.md) and [Translation scheme](#translation-scheme) |
+| object_trans | object | no | Translations for the property. See [Translation](./Translation-Localization) and [Translation scheme](#translation-scheme) |
 
-For example see [Control types config example](./Control-types.md#example)
+For example see [Control types config example](./Control-types#example)
 
 ### Control Ids
 The Ids are used to identify an control uniquly from other controls. Internaly the id will be concatinaed. So if you have an control in a tabcontainer and a tab then the id for the control in this tab look like:
 
 "formId.TabContainerId.TabId.controlid"
 
-But you only need to add "controlid" in the control id attribute. The Id full Id will be used for [Databinding](./Databinding.md).
+But you only need to add "controlid" in the control id attribute. The Id full Id will be used for [Databinding](./Databinding).
