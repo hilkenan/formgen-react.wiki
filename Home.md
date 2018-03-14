@@ -7,7 +7,6 @@ To add a form at your project, simple install formgen-react and import the Form.
 Also create an JSON or an JSON File that define the structure of your form
 
 ### Form Declaration
-
 ```ts
 import * as React from 'react';
 import Form from 'formgen-react';
@@ -20,7 +19,6 @@ render() {
 }
 ```
 ### Configuration with JSON
-
 ```JSON
 {
     "$schema": "../schemas/jfrom-schema.json",
