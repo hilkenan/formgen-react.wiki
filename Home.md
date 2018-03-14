@@ -119,7 +119,7 @@ Here a short explanation from the nodes in the scheme. Fore more Info see other 
 | value | validator | number | no (depends on validatior_type) | Any value defines limits (e.g. minValue) |
 | regex | validator | string | only for regex type | Any valid regular expression See <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp">RegExp</a> |
 | custom_type | validator | string | only for custom type | any string that defines an custom validator id. See [Validators](./Validators.md) |
-| label_position | control | enum | no (default is top) | Defines the positio of the label: right, left or top. See [Label Positions](./Label-positions.md) |
+| label_position | control | enum | no (default is top) | Defines the positio of the label: right, left or top. See [Label Positions](./Control-rendering.md#label-positions) |
 | control_type | control | enum | yes | Defines the type of the control. See [Control types](./Control-types.md) |
 | customtype_name | control | string | no (depend on type) | Name of any custom type. For CustomButton the custom action type, and in case of a custom control the type of the custom control type. See [Custom enhancements](./Custom-enhancements.md) |
 | subrows | control | array of row | no | Can be used for Checkbox and Toggle type. This Rows are only displayd if toggle or checkbox is activated |

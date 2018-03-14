@@ -1,14 +1,8 @@
-Standard Control Types
-----------------------
+## Standard Control Types
+There are many controls build in the module. If you need some other, then you can add your own control and used it together with the default Controls. Therefore see: [Custom Enhancements](./Custom-Enhancements.md)
 
-There are many controls build in the module. If you need some other, then you
-can add your own control and used it together with the default Controls.
-Therefore see: [Custom Enhancements](./Custom-Enhancements.md)
-
- 
-
-| JSON Enum         | Description                                                                                         | [Data binding](Databinding) | Implemented control                                                                                                                                                         | Comment                                                                                                                                                                                                                                                                                                                                                                |
-|-------------------|-----------------------------------------------------------------------------------------------------|-----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| JSON Enum | Description | [Data binding](Databinding) | Implemented control | Comment |
+|-------------------|-------------------|-------------------|-------------------|-------------------|
 | DropDown          | Drop down to show option list                                                                       | Sync and Async              | [UI Fabric Dropdown](https://developer.microsoft.com/en-us/fabric#/components/dropdown)                                                                                     | The property “options” can also be used to load the options                                                                                                                                                                                                                                                                                                            |
 | CascadingDropDown | Cascading Drop down shows multiple Lists cascaded together. Can also disable entries.               | Sync and Async              | [Rc cascader](https://github.com/react-component/cascader)                                                                                                                  | Stores the selected entry as JSON object. All returned options must be the format defined from rc-cascader. Set “theme” has no impact on this control                                                                                                                                                                                                                  |
 | ComboBox          | Combo box. Allow search and autocomplete a list of options                                          | Sync and Async              | [UI Fabric ComboBox](https://developer.microsoft.com/en-us/fabric#/components/ComboBox)                                                                                     | The property “options” can also be used to load the options                                                                                                                                                                                                                                                                                                            |
@@ -34,18 +28,16 @@ Therefore see: [Custom Enhancements](./Custom-Enhancements.md)
 | TimePicker        | Shows a time Picker. classic style. With material you get a time picker in the UI Material style.   |                             | [react-times](https://github.com/ecmadao/react-times/blob/master/README.md)                                                                                                 | Set “theme” has only impact on the date picker control, not on the time picker. In the config you can set “theme” “classic” or “material” and “colorPalette” "dark" or "light". The config has both properties combined. In addition of those properties comes the “defaultDateTime”. This sets the DateTime when loaded. If not set, then it use the current DateTime |
 | Custom            | See [Custom Enhancements](./Custom-Enhancements.md)                                                 |                             |                                                                                                                                                                             | Custom Controls has to inherit from [FormBaseInput](../blob/master/src/formBaseInput/FormBaseInput.ts) and set to the customControls Property from the Form. The “typeName” defines the control_type name for the control                                                                                                                                              |
 
-Configuration from the Controls
--------------------------------
+## Info Icon
+For allmoste all controls you can add an small (i) at the right side of the control. For this you has to set the “info” Attribute and if you want translate the “info_trans” attribute. This will render an info icon and when you hover it shows an [UI Fabric Callout](https://developer.microsoft.com/en-us/fabric#/components/callout). This Callout can have an action link. For this set “action_link” attribute object.
 
-Basically you can use in the JSON node for a control the JSON object "config".
-The most of the properties that are available at the props for the origin
-control (See column "Implemented Control") can be used here to configure the
-control.
+## Configuration from the Controls
+Basically you can use in the JSON node for a control the JSON object "config". The most of the properties that are available at the props for the origin control (See column "Implemented Control") can be used here to configure the control.
 
 Here a list of the properties that **cannot** be overwrite in the config:
 
-| Control           | Properties / Events                                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------------------------------|
+| Control | Properties / Events |
+|-------------------|-------------------|
 | DropDown          | id, onChanged, errorMessage, label, selectedKey                                                                                        |
 | CascadingDropDown | id, options                                                                                                                            |
 | ComboBox          | id, errorMessage, onChanged, value, label, selectedKey                                                                                 |
@@ -71,13 +63,12 @@ Here a list of the properties that **cannot** be overwrite in the config:
 | TimePicker        | trigger, focused, onFocusChange, onHourChange, onMinuteChange, onTimeChange, language, time                                            |
 
 ### Example
-
 If you want to an placeholder in the Textbox then see the documentation for it
 (TextField) go to the example with placeholder at "TextField with Placeholder"
 there you find that you can use "placeholder" as property. so you JSON look
 like:
 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ json
+```JSON
 "controls": [{
     "id": "text",
     "title": "Textbox",
@@ -96,27 +87,20 @@ like:
         }]                  
     }    
 }]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
+```
 ### Databinding and Events
-
 You cannot catch events here or binding data. See:  
 Events: [Even handling](./Event-handling.md)  
 Databinding: [Databinding](./Databinding.md)
 
 ### Translation
+If you need to translate some config properties you can use the "config_trans" to do that. More Info see 
+[Translations](./Translation-Localization) or [Home](./Home.md#object-translation-scheme)
 
-If you need to translate some config properties you can use the "config_trans"
-to do that. More Info see [Translations](./Translation-Localization) or
-[Home](./Home.md#object-translation-scheme)
+## Validation
+Not all controls can used with all validators. See here a list of usable validation combinations:
 
-Validation
-----------
-
-Not all controls can used with all validators. See here a list of usable
-validation combinations:
-
-| Control Name      | Required    | isInteger             | isNumber | minValue           | maxValue           | length               | regex | minLength            | maxLength            |
+| Control Name | Required | isInteger | isNumber | minValue | maxValue | length | regex | minLength | maxLength |
 |-------------------|-------------|-----------------------|----------|--------------------|--------------------|----------------------|-------|----------------------|----------------------|
 | DropDown          | x           | x (key)               | x (key)  | x                  | x                  |                      |       |                      |                      |
 | CascadingDropDown | x           |                       |          |                    |                    | x (selected items)   | x     | x (selected items)   | x (selected items)   |
